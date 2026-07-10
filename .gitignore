@@ -13,7 +13,9 @@ dist
 dist-ssr
 coverage
 *.local
-
+*.env*
+.agents/
+*.md
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -23,7 +25,6 @@ coverage
 *.njsproj
 *.sln
 *.sw?
-
 *.tsbuildinfo
 
 .eslintcache

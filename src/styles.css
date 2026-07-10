@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+:root { 
+    --ink: #24372b;
+    --green: #39734c;
+    --green-dark: #245237;
+    --cream: #f8f4ec;
+    --muted: #657369;
+    --line: #dfe6df;
+    --danger: #9b3740;
+    --danger-bg: #fbecee;
+    --display: Fraunces, Georgia, serif;
+    --shadow: 0 18px 40px rgba(34, 58, 42, .08);
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+* 
+{ 
+    box-sizing: border-box;
+} 
+body { 
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+} 
+button,input { 
+    font: inherit;
+ } 
+ button:focus-visible,input:focus-visible,a:focus-visible { 
+    outline: 3px solid #82b38d;
+     outline-offset: 2px;
+ } 
+ a { 
+    color: var(--green-dark);
+ } 
+ #app { 
+    min-height: 100vh;
+ }
