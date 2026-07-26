@@ -7,6 +7,9 @@ import { useSessionStore } from "@/stores/session";
 const store = useSessionStore();
 const router = useRouter();
 const canManage = computed(() => store.member?.level !== "Usuário");
+const canManageUsers = computed(() =>
+  ["Administrador", "Presidente", "Super Administrador"].includes(store.member?.level ?? ""),
+);
 function logout() {
   store.logout();
   router.push("/login");
@@ -16,8 +19,10 @@ function logout() {
   <header>
     <RouterLink to="/reservas"><BrandMark /></RouterLink>
     <nav v-if="canManage" aria-label="Administração">
+      <RouterLink to="/dashboard">Dashboard</RouterLink>
       <RouterLink to="/dependentes">Dependentes</RouterLink>
       <RouterLink to="/eventos">Eventos</RouterLink>
+      <RouterLink v-if="canManageUsers" to="/usuarios">Usuários</RouterLink>
     </nav>
     <div class="member" v-if="store.member">
       <span

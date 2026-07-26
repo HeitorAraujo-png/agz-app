@@ -4,7 +4,7 @@ export interface MemberProfile {
   id: string;
   name: string;
   email: string;
-  level: "Usuário" | "Organizador";
+  level: "Usuário" | "Organizador" | "Administrador" | "Presidente" | "Super Administrador";
   mustChangePassword: boolean;
 }
 
@@ -30,6 +30,18 @@ export interface ClubEvent {
   id: string;
   name: string;
   date: string;
+}
+
+export interface DashboardMetrics {
+  reservations: number
+  availableSlots: number
+  occupancyRate: number
+  events: number
+  activeMembers: number
+}
+
+export interface CreatedMember {
+  member: MemberProfile
 }
 
 export interface Rental {

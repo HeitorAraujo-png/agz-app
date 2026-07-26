@@ -1,13 +1,15 @@
 import type {
   CalendarCell,
   ClubEvent,
+  CreatedMember,
+  DashboardMetrics,
   Dependent,
   MemberProfile,
   Reservation,
   Session,
 } from '@/types/domain'
 
-const baseUrl = import.meta.env.VITE_API_URL ?? 'https://h54r9wr0-3000.brs.devtunnels.ms/v1'
+const baseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/v1'
 
 async function request<T>(path: string, init: RequestInit = {}, retry = true): Promise<T> {
   const response = await fetch(`${baseUrl}${path}`, {
@@ -89,6 +91,19 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ name, date }),
     })
+  },
+  createMember(data: {
+    username: string
+    memberId: string
+    email: string
+    password: string
+    level: 'USER' | 'ORGANIZER'
+    phone?: string
+  }) {
+    return request<CreatedMember>('/members', { method: 'POST', body: JSON.stringify(data) })
+  },
+  getDashboard(year: number, month: number) {
+    return request<DashboardMetrics>(`/dashboard?year=${year}&month=${month}`)
   },
   async getReservationForDate(_memberId: string, date: string) {
     return request<Reservation | null>(`/reservations/${date}`)

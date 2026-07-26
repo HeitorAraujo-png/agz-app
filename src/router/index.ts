@@ -6,6 +6,8 @@ import ReservationPage from "@/pages/ReservationPage.vue";
 import PasswordFlowPages from "@/pages/PasswordFlowPages.vue";
 import DependentsPage from "@/pages/DependentsPage.vue";
 import EventsPage from "@/pages/EventsPage.vue";
+import AdminDashboardPage from "@/pages/AdminDashboardPage.vue";
+import MembersPage from "@/pages/MembersPage.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -41,6 +43,8 @@ const router = createRouter({
     { path: "/reservas/:date", component: ReservationPage },
     { path: "/dependentes", component: DependentsPage, meta: { organizer: true } },
     { path: "/eventos", component: EventsPage, meta: { organizer: true } },
+    { path: "/dashboard", component: AdminDashboardPage, meta: { organizer: true } },
+    { path: "/usuarios", component: MembersPage, meta: { administrator: true } },
     { path: "/:pathMatch(.*)*", redirect: "/login" },
   ],
 });
@@ -52,6 +56,11 @@ router.beforeEach(async (to) => {
     return session.member.mustChangePassword ? "/trocar-senha" : "/reservas";
   if (session?.member.mustChangePassword && to.path !== "/trocar-senha") return "/trocar-senha";
   if (to.meta.organizer && session?.member.level === "Usuário") return "/reservas";
+  if (
+    to.meta.administrator &&
+    !["Administrador", "Presidente", "Super Administrador"].includes(session?.member.level ?? "")
+  )
+    return "/reservas";
   return true;
 });
 export default router;
